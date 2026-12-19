@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" version="32.8.8" type="device">
+  <diagram id="stm32-block" name="系统框图">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="800" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="c" value="&lt;b style=&quot;font-size:19px&quot;&gt;STM32F103RCT6&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:19px;color:#D6E6FB&quot;&gt;FreeRTOS 中控&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#A9C6EC&quot;&gt;3 任务 · 命令队列 · 互斥锁&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#A9C6EC&quot;&gt;TIM / ADC+DMA / IIC / SPI / USART3&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0E4A92;strokeColor=#0A3A74;strokeWidth=2;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="440" y="270" width="280" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1" value="&lt;b&gt;红外遮挡模块&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#4D5F80&quot;&gt;ADC1_IN9（PB1）+ DMA 均值&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#2563EB;fontColor=#152A55;" vertex="1" parent="1">
+          <mxGeometry x="40" y="50" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;EC11 旋转编码器&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#4D5F80&quot;&gt;TIM3 编码器 + PB0 按键启停&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#2563EB;fontColor=#152A55;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;板载按键 KEY1 / 2 / 4&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#4D5F80&quot;&gt;预留扩展&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#2563EB;fontColor=#152A55;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="&lt;b&gt;编码电机 · 霍尔编码器&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#4D5F80&quot;&gt;TIM2 编码器模式（4 倍频）&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#2563EB;fontColor=#152A55;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="250" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r1" value="&lt;b&gt;TB6612 + 编码电机&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#7D5A24&quot;&gt;PWM 20kHz（PB8）· PID 速度环&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6E9;strokeColor=#D97706;fontColor=#4A2C05;" vertex="1" parent="1">
+          <mxGeometry x="800" y="50" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;蜂鸣器 + 报警 LED2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#7D5A24&quot;&gt;PA8 蜂鸣 · PB3 闪灯（遮挡报警）&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6E9;strokeColor=#D97706;fontColor=#4A2C05;" vertex="1" parent="1">
+          <mxGeometry x="800" y="150" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;OLED 0.96 英寸&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#7D5A24&quot;&gt;软件 IIC（PB6/7）· 转速 / 状态 / 进度条&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6E9;strokeColor=#D97706;fontColor=#4A2C05;" vertex="1" parent="1">
+          <mxGeometry x="800" y="250" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="&lt;b&gt;4 颗 LED 指示灯&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#7D5A24&quot;&gt;LED1 运行 · LED2 报警 · 其余备用&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6E9;strokeColor=#D97706;fontColor=#4A2C05;" vertex="1" parent="1">
+          <mxGeometry x="800" y="350" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="&lt;b&gt;W25Q64 / 128&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#7D5A24&quot;&gt;SPI2 · 目标 / 运行时长掉电保存&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6E9;strokeColor=#D97706;fontColor=#4A2C05;" vertex="1" parent="1">
+          <mxGeometry x="800" y="450" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sup" value="&lt;b&gt;调试 / 下载：CH340 → USART1（printf 重定向）&lt;/b&gt;&lt;br&gt;&lt;b&gt;供电：LM2596S → 5V / 3.3V（8 路 5V + 8 路 3.3V 输出）&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F6FA;strokeColor=#94A3B8;dashed=1;fontColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="570" width="500" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="wifi" value="&lt;b&gt;ESP01S（WiFi）&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#2C6B55&quot;&gt;USART3 · AT 指令 · 热点 + TCP 8080&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAFAF3;strokeColor=#0F9D6E;fontColor=#0B3D2C;" vertex="1" parent="1">
+          <mxGeometry x="610" y="570" width="210" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="phone" value="&lt;b&gt;手机 / 电脑&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#2C6B55&quot;&gt;连热点 MotorCtrl · TCP 192.168.4.1:8080&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAFAF3;strokeColor=#0F9D6E;fontColor=#0B3D2C;" vertex="1" parent="1">
+          <mxGeometry x="880" y="570" width="240" height="86" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" parent="1" source="l1" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" parent="1" source="l2" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" parent="1" source="l3" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#2563EB;" edge="1" parent="1" source="l4" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#D97706;" edge="1" parent="1" source="c" target="r1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#D97706;" edge="1" parent="1" source="c" target="r2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#D97706;" edge="1" parent="1" source="c" target="r3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#D97706;" edge="1" parent="1" source="c" target="r4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#D97706;" edge="1" parent="1" source="c" target="r5"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;strokeColor=#0F9D6E;" edge="1" parent="1" source="c" target="wifi"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#64748B;dashed=1;dashPattern=4 4;" edge="1" parent="1" source="sup" target="c"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="WiFi" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;strokeColor=#0F9D6E;fontSize=11;fontColor=#0F9D6E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="wifi" target="phone"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
